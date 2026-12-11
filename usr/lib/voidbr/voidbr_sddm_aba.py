@@ -2,7 +2,7 @@
 #
 #   voidbr_sddm_aba.py
 #   Created: seg 23 nov 2026 01:40:00 -04
-#   Updated: seg 23 nov 2026 01:55:22 -04
+#   Updated: qui 10 dez 2026 23:58:00 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -18,6 +18,8 @@
 #     (criar_aba(janela, com_botao=False)) é ele que troca a tela de login;
 #     antes a aba tinha um botão próprio no fim da página e o Aplicar geral
 #     dizia "Nada mudou". pendente() / aplicar() / ocupado para o app usar.
+#   - v1.2 (2026-12-10): Textos traduzidos (gettext, domínio voidbr_sddm_aba): a aba
+#     segue o idioma do sistema, como o resto dos voidbr-*-tweaks.
 #
 #   Licença BSD (a mesma dos voidbr-*-tweaks).
 ##############################################################################
@@ -38,6 +40,7 @@ A troca de tema é do sistema (afeta todos os usuários), por isso vai pelo
 "pkexec voidbr-sddm-theme aplicar", que pede a senha de administrador.
 """
 
+import gettext
 import os
 import re
 import shutil
@@ -49,7 +52,8 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Gio  # noqa: E402
 
-VERSAO = "1.1"
+VERSAO = "1.2"
+_ = gettext.translation("voidbr_sddm_aba", "/usr/share/locale", fallback=True).gettext
 AJUDANTE = "/usr/bin/voidbr-sddm-theme"
 PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".svg")
 
@@ -114,11 +118,11 @@ class AbaLogin(Gtk.Box):
         Gtk.StyleContext.add_provider_for_display(janela.get_display(), prov,
                                                   Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 2)
 
-        secao = Gtk.Label(label="Tema da tela de login", xalign=0)
+        secao = Gtk.Label(label=_("Tema da tela de login"), xalign=0)
         secao.add_css_class("secao")
         self.append(secao)
-        dica = Gtk.Label(label="A tela onde se digita a senha ao ligar o computador. Vale para "
-                               "todos os usuários e pede a senha de administrador.",
+        dica = Gtk.Label(label=_("A tela onde se digita a senha ao ligar o computador. Vale para "
+                                 "todos os usuários e pede a senha de administrador."),
                          xalign=0, wrap=True)
         dica.add_css_class("dica")
         self.append(dica)
@@ -126,24 +130,24 @@ class AbaLogin(Gtk.Box):
         self.grade = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.SINGLE, homogeneous=True,
                                  max_children_per_line=3, min_children_per_line=2,
                                  column_spacing=10, row_spacing=10)
-        self.grade.connect("selected-children-changed", lambda *_: self._ao_escolher())
+        self.grade.connect("selected-children-changed", lambda *_a: self._ao_escolher())
         self.append(self.grade)
 
-        secao2 = Gtk.Label(label="Fundo", xalign=0)
+        secao2 = Gtk.Label(label=_("Fundo"), xalign=0)
         secao2.add_css_class("secao")
         self.append(secao2)
         linha = Gtk.Box(spacing=10)
-        r = Gtk.Label(label="Usar uma imagem minha no fundo", xalign=0, hexpand=True)
+        r = Gtk.Label(label=_("Usar uma imagem minha no fundo"), xalign=0, hexpand=True)
         r.add_css_class("rotulo-campo")
         self.w_papel = Gtk.Switch(valign=Gtk.Align.CENTER)
-        self.w_papel.connect("notify::active", lambda *_: self._atualizar_papel())
+        self.w_papel.connect("notify::active", lambda *_a: self._atualizar_papel())
         linha.append(r)
         linha.append(self.w_papel)
         self.append(linha)
         linha2 = Gtk.Box(spacing=10)
         self.l_papel = Gtk.Label(xalign=0, hexpand=True, wrap=True)
         self.l_papel.add_css_class("dica")
-        self.b_papel = Gtk.Button(label="📂 Escolher imagem…")
+        self.b_papel = Gtk.Button(label=_("📂 Escolher imagem…"))
         self.b_papel.connect("clicked", self._escolher_imagem)
         linha2.append(self.l_papel)
         linha2.append(self.b_papel)
@@ -157,17 +161,17 @@ class AbaLogin(Gtk.Box):
         self.append(caixa)
 
         botoes = Gtk.Box(spacing=8, halign=Gtk.Align.END)
-        self.b_testar = Gtk.Button(label="👁️ Testar",
-                                   tooltip_text="Abre o tema numa janela, sem sair da sessão. "
-                                                "Feche a janela para voltar.")
+        self.b_testar = Gtk.Button(label=_("👁️ Testar"),
+                                   tooltip_text=_("Abre o tema numa janela, sem sair da sessão. "
+                                                  "Feche a janela para voltar."))
         self.b_testar.add_css_class("botao-azul")
-        self.b_testar.connect("clicked", lambda *_: self._testar())
+        self.b_testar.connect("clicked", lambda *_a: self._testar())
         botoes.append(self.b_testar)
         self.b_aplicar = None
         if com_botao:
-            self.b_aplicar = Gtk.Button(label="🔐 Aplicar na tela de login")
+            self.b_aplicar = Gtk.Button(label=_("🔐 Aplicar na tela de login"))
             self.b_aplicar.add_css_class("botao-verde")
-            self.b_aplicar.connect("clicked", lambda *_: self.aplicar())
+            self.b_aplicar.connect("clicked", lambda *_a: self.aplicar())
             botoes.append(self.b_aplicar)
         self.append(botoes)
 
@@ -184,21 +188,21 @@ class AbaLogin(Gtk.Box):
                 img.set_content_fit(Gtk.ContentFit.COVER)
             img.set_size_request(200, 112)
         else:
-            img = Gtk.Label(label="sem prévia\n(use Testar)", justify=Gtk.Justification.CENTER)
+            img = Gtk.Label(label=_("sem prévia\n(use Testar)"), justify=Gtk.Justification.CENTER)
             img.add_css_class("sem-previa")
             img.set_size_request(200, 112)
         caixa.append(img)
         rotulo = Gtk.Label(label=titulo, xalign=0, ellipsize=3)
         rotulo.add_css_class("nome-tema")
         caixa.append(rotulo)
-        uso = Gtk.Label(label="✔ em uso" if em_uso else nome, xalign=0)
+        uso = Gtk.Label(label=_("✔ em uso") if em_uso else nome, xalign=0)
         uso.add_css_class("tema-em-uso" if em_uso else "dica")
         caixa.append(uso)
         return caixa
 
     def recarregar(self):
         if not os.access(AJUDANTE, os.X_OK):
-            self.status("⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes).")
+            self.status(_("⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes)."))
             self._botoes(False)
             return
         while (filho := self.grade.get_first_child()) is not None:
@@ -225,8 +229,11 @@ class AbaLogin(Gtk.Box):
             self.papel = self.papel_inicial
         self.w_papel.set_active(bool(self.papel_inicial))
         self._atualizar_papel()
-        dica = "" if self.com_botao else " Escolha outro e use o ✅ Aplicar lá embaixo."
-        self.status(f"✔ Tema atual: {self.atual or 'padrão do SDDM'}.{dica}")
+        atual = self.atual or _("padrão do SDDM")
+        if self.com_botao:
+            self.status(_("✔ Tema atual: %s.") % atual)
+        else:
+            self.status(_("✔ Tema atual: %s. Escolha outro e use o ✅ Aplicar lá embaixo.") % atual)
 
     def escolhido(self):
         sel = self.grade.get_selected_children()
@@ -237,9 +244,13 @@ class AbaLogin(Gtk.Box):
     def _ao_escolher(self):
         t = self.escolhido()
         if t:
-            extra = "" if t[0] != self.atual else " (é o que está em uso)"
-            onde = "Aplicar troca" if self.com_botao else "o ✅ Aplicar lá embaixo troca"
-            self.status(f"Escolhido: {t[1]}{extra}. Testar mostra antes; {onde}.")
+            if t[0] == self.atual:
+                self.status(_("Escolhido: %s (é o que está em uso).") % t[1])
+            elif self.com_botao:
+                self.status(_("Escolhido: %s. Testar mostra antes; Aplicar troca.") % t[1])
+            else:
+                self.status(_("Escolhido: %s. Testar mostra antes; o ✅ Aplicar lá embaixo "
+                              "troca.") % t[1])
 
     # ----- fundo -----
 
@@ -247,16 +258,16 @@ class AbaLogin(Gtk.Box):
         ligado = self.w_papel.get_active()
         self.b_papel.set_sensitive(ligado)
         if not ligado:
-            self.l_papel.set_text("Fica o fundo próprio do tema.")
+            self.l_papel.set_text(_("Fica o fundo próprio do tema."))
         elif self.papel:
             self.l_papel.set_text(os.path.basename(self.papel))
         else:
-            self.l_papel.set_text("Escolha a imagem.")
+            self.l_papel.set_text(_("Escolha a imagem."))
 
     def _escolher_imagem(self, *_):
-        dlg = Gtk.FileDialog(title="Fundo da tela de login", modal=True)
+        dlg = Gtk.FileDialog(title=_("Fundo da tela de login"), modal=True)
         filtro = Gtk.FileFilter()
-        filtro.set_name("Imagens")
+        filtro.set_name(_("Imagens"))
         for ext in PAPEL_EXT:
             filtro.add_pattern("*" + ext)
             filtro.add_pattern("*" + ext.upper())
@@ -302,17 +313,17 @@ class AbaLogin(Gtk.Box):
     def _testar(self):
         t = self.escolhido()
         if not t:
-            self.status("ℹ️ Escolha um tema primeiro.")
+            self.status(_("ℹ️ Escolha um tema primeiro."))
             return
         prog = greeter(t[3])
         if not prog:
-            self.status("⚠️ sddm-greeter não encontrado.")
+            self.status(_("⚠️ sddm-greeter não encontrado."))
             return
         try:
             subprocess.Popen([prog, "--test-mode", "--theme", f"/usr/share/sddm/themes/{t[0]}"],
                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL, start_new_session=True)
-            self.status(f"👁️ Testando {t[1]}: feche a janela do teste para voltar.")
+            self.status(_("👁️ Testando %s: feche a janela do teste para voltar.") % t[1])
         except OSError as e:
             self.status(f"⚠️ {e}")
 
@@ -326,26 +337,26 @@ class AbaLogin(Gtk.Box):
     def aplicar(self):
         t = self.escolhido()
         if not t:
-            self.status("ℹ️ Escolha um tema primeiro.")
+            self.status(_("ℹ️ Escolha um tema primeiro."))
             return
         cmd = ["pkexec", AJUDANTE, "aplicar", t[0]]
         if self.w_papel.get_active():
             if not self.papel:
-                self._avisar("ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção).")
+                self._avisar(_("ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção)."))
                 return
             cmd += ["--papel", self.papel]
         else:
             cmd += ["--sem-papel"]
         self._botoes(False)
         self.ocupado = True
-        self._avisar("🔐 Tela de login: esperando a senha de administrador…")
+        self._avisar(_("🔐 Tela de login: esperando a senha de administrador…"))
 
         def tarefa():
             try:
                 r = subprocess.run(cmd, capture_output=True, text=True)
                 ok, msg = r.returncode == 0, (r.stderr or r.stdout).strip()
                 if r.returncode in (126, 127) and not msg:
-                    msg = "senha não confirmada"
+                    msg = _("senha não confirmada")
             except OSError as e:
                 ok, msg = False, str(e)
             GLib.idle_add(self._fim, ok, t, msg)
@@ -356,10 +367,10 @@ class AbaLogin(Gtk.Box):
         self.ocupado = False
         if ok:
             self.recarregar()
-            self._avisar(f"✅ Tela de login: {t[1]}. Aparece no próximo login ou ao reiniciar.")
+            self._avisar(_("✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar.") % t[1])
         else:
-            limpo = re.sub(r"\x1b\[[0-9;]*m", "", msg) or "erro desconhecido"
-            self._avisar(f"⚠️ Tela de login não trocou: {limpo}")
+            limpo = re.sub(r"\x1b\[[0-9;]*m", "", msg) or _("erro desconhecido")
+            self._avisar(_("⚠️ Tela de login não trocou: %s") % limpo)
         return False
 
 

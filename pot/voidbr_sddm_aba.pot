@@ -1,0 +1,145 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr_sddm_aba package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr_sddm_aba\n"
+"POT-Creation-Date: 2026-12-10 23:38-0400\n"
+"PO-Revision-Date: 2026-12-10 23:38-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: none\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: voidbr_sddm_aba.py:121
+msgid "Tema da tela de login"
+msgstr ""
+
+#: voidbr_sddm_aba.py:124
+msgid "A tela onde se digita a senha ao ligar o computador. Vale para todos os usuários e pede a senha de administrador."
+msgstr ""
+
+#: voidbr_sddm_aba.py:136
+msgid "Fundo"
+msgstr ""
+
+#: voidbr_sddm_aba.py:140
+msgid "Usar uma imagem minha no fundo"
+msgstr ""
+
+#: voidbr_sddm_aba.py:150
+msgid "📂 Escolher imagem…"
+msgstr ""
+
+#: voidbr_sddm_aba.py:164
+msgid "👁️ Testar"
+msgstr ""
+
+#: voidbr_sddm_aba.py:165
+msgid "Abre o tema numa janela, sem sair da sessão. Feche a janela para voltar."
+msgstr ""
+
+#: voidbr_sddm_aba.py:172
+msgid "🔐 Aplicar na tela de login"
+msgstr ""
+
+#: voidbr_sddm_aba.py:191
+msgid ""
+"sem prévia\n"
+"(use Testar)"
+msgstr ""
+
+#: voidbr_sddm_aba.py:198
+msgid "✔ em uso"
+msgstr ""
+
+#: voidbr_sddm_aba.py:205
+msgid "⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes)."
+msgstr ""
+
+#: voidbr_sddm_aba.py:232
+msgid "padrão do SDDM"
+msgstr ""
+
+#: voidbr_sddm_aba.py:234
+#, python-format
+msgid "✔ Tema atual: %s."
+msgstr ""
+
+#: voidbr_sddm_aba.py:236
+#, python-format
+msgid "✔ Tema atual: %s. Escolha outro e use o ✅ Aplicar lá embaixo."
+msgstr ""
+
+#: voidbr_sddm_aba.py:248
+#, python-format
+msgid "Escolhido: %s (é o que está em uso)."
+msgstr ""
+
+#: voidbr_sddm_aba.py:250
+#, python-format
+msgid "Escolhido: %s. Testar mostra antes; Aplicar troca."
+msgstr ""
+
+#: voidbr_sddm_aba.py:252
+#, python-format
+msgid "Escolhido: %s. Testar mostra antes; o ✅ Aplicar lá embaixo troca."
+msgstr ""
+
+#: voidbr_sddm_aba.py:261
+msgid "Fica o fundo próprio do tema."
+msgstr ""
+
+#: voidbr_sddm_aba.py:265
+msgid "Escolha a imagem."
+msgstr ""
+
+#: voidbr_sddm_aba.py:268
+msgid "Fundo da tela de login"
+msgstr ""
+
+#: voidbr_sddm_aba.py:270
+msgid "Imagens"
+msgstr ""
+
+#: voidbr_sddm_aba.py:316 voidbr_sddm_aba.py:340
+msgid "ℹ️ Escolha um tema primeiro."
+msgstr ""
+
+#: voidbr_sddm_aba.py:320
+msgid "⚠️ sddm-greeter não encontrado."
+msgstr ""
+
+#: voidbr_sddm_aba.py:326
+#, python-format
+msgid "👁️ Testando %s: feche a janela do teste para voltar."
+msgstr ""
+
+#: voidbr_sddm_aba.py:345
+msgid "ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção)."
+msgstr ""
+
+#: voidbr_sddm_aba.py:352
+msgid "🔐 Tela de login: esperando a senha de administrador…"
+msgstr ""
+
+#: voidbr_sddm_aba.py:359
+msgid "senha não confirmada"
+msgstr ""
+
+#: voidbr_sddm_aba.py:370
+#, python-format
+msgid "✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar."
+msgstr ""
+
+#: voidbr_sddm_aba.py:372
+msgid "erro desconhecido"
+msgstr ""
+
+#: voidbr_sddm_aba.py:373
+#, python-format
+msgid "⚠️ Tela de login não trocou: %s"
+msgstr ""

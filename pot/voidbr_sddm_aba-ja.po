@@ -1,0 +1,147 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr_sddm_aba package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr_sddm_aba\n"
+"POT-Creation-Date: 2026-12-10 23:38-0400\n"
+"PO-Revision-Date: 2026-12-10 23:38-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ja <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: voidbr_sddm_aba.py:121
+msgid "Tema da tela de login"
+msgstr "ログイン画面のテーマ"
+
+#: voidbr_sddm_aba.py:124
+msgid "A tela onde se digita a senha ao ligar o computador. Vale para todos os usuários e pede a senha de administrador."
+msgstr "コンピューターの起動時にパスワードを入力する画面です。すべてのユーザーに適用され、管理者のパスワードが必要です。"
+
+#: voidbr_sddm_aba.py:136
+msgid "Fundo"
+msgstr "背景"
+
+#: voidbr_sddm_aba.py:140
+msgid "Usar uma imagem minha no fundo"
+msgstr "自分の画像を背景にする"
+
+#: voidbr_sddm_aba.py:150
+msgid "📂 Escolher imagem…"
+msgstr "📂 画像を選択…"
+
+#: voidbr_sddm_aba.py:164
+msgid "👁️ Testar"
+msgstr "👁️ テスト"
+
+#: voidbr_sddm_aba.py:165
+msgid "Abre o tema numa janela, sem sair da sessão. Feche a janela para voltar."
+msgstr "セッションを終了せずにテーマをウィンドウで開きます。戻るにはウィンドウを閉じてください。"
+
+#: voidbr_sddm_aba.py:172
+msgid "🔐 Aplicar na tela de login"
+msgstr "🔐 ログイン画面に適用"
+
+#: voidbr_sddm_aba.py:191
+msgid ""
+"sem prévia\n"
+"(use Testar)"
+msgstr ""
+"プレビューなし\n"
+"（テストを使用）"
+
+#: voidbr_sddm_aba.py:198
+msgid "✔ em uso"
+msgstr "✔ 使用中"
+
+#: voidbr_sddm_aba.py:205
+msgid "⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes)."
+msgstr "⚠️ voidbr-sddm-theme が見つかりません（voidbr-sddm-themes パッケージ）。"
+
+#: voidbr_sddm_aba.py:232
+msgid "padrão do SDDM"
+msgstr "SDDM の既定"
+
+#: voidbr_sddm_aba.py:234
+#, python-format
+msgid "✔ Tema atual: %s."
+msgstr "✔ 現在のテーマ: %s。"
+
+#: voidbr_sddm_aba.py:236
+#, python-format
+msgid "✔ Tema atual: %s. Escolha outro e use o ✅ Aplicar lá embaixo."
+msgstr "✔ 現在のテーマ: %s。別のテーマを選び、下の ✅ 適用 を使ってください。"
+
+#: voidbr_sddm_aba.py:248
+#, python-format
+msgid "Escolhido: %s (é o que está em uso)."
+msgstr "選択: %s（使用中のテーマです）。"
+
+#: voidbr_sddm_aba.py:250
+#, python-format
+msgid "Escolhido: %s. Testar mostra antes; Aplicar troca."
+msgstr "選択: %s。テストで事前に確認、適用で切り替えます。"
+
+#: voidbr_sddm_aba.py:252
+#, python-format
+msgid "Escolhido: %s. Testar mostra antes; o ✅ Aplicar lá embaixo troca."
+msgstr "選択: %s。テストで事前に確認、下の ✅ 適用 で切り替えます。"
+
+#: voidbr_sddm_aba.py:261
+msgid "Fica o fundo próprio do tema."
+msgstr "テーマ本来の背景のままにします。"
+
+#: voidbr_sddm_aba.py:265
+msgid "Escolha a imagem."
+msgstr "画像を選んでください。"
+
+#: voidbr_sddm_aba.py:268
+msgid "Fundo da tela de login"
+msgstr "ログイン画面の背景"
+
+#: voidbr_sddm_aba.py:270
+msgid "Imagens"
+msgstr "画像"
+
+#: voidbr_sddm_aba.py:316 voidbr_sddm_aba.py:340
+msgid "ℹ️ Escolha um tema primeiro."
+msgstr "ℹ️ 先にテーマを選んでください。"
+
+#: voidbr_sddm_aba.py:320
+msgid "⚠️ sddm-greeter não encontrado."
+msgstr "⚠️ sddm-greeter が見つかりません。"
+
+#: voidbr_sddm_aba.py:326
+#, python-format
+msgid "👁️ Testando %s: feche a janela do teste para voltar."
+msgstr "👁️ %s をテスト中: 戻るにはテストのウィンドウを閉じてください。"
+
+#: voidbr_sddm_aba.py:345
+msgid "ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção)."
+msgstr "ℹ️ ログイン画面: 背景の画像を選ぶか、オプションをオフにしてください。"
+
+#: voidbr_sddm_aba.py:352
+msgid "🔐 Tela de login: esperando a senha de administrador…"
+msgstr "🔐 ログイン画面: 管理者のパスワードを待っています…"
+
+#: voidbr_sddm_aba.py:359
+msgid "senha não confirmada"
+msgstr "パスワードが確認されませんでした"
+
+#: voidbr_sddm_aba.py:370
+#, python-format
+msgid "✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar."
+msgstr "✅ ログイン画面: %s。次回のログインか再起動後に表示されます。"
+
+#: voidbr_sddm_aba.py:372
+msgid "erro desconhecido"
+msgstr "不明なエラー"
+
+#: voidbr_sddm_aba.py:373
+#, python-format
+msgid "⚠️ Tela de login não trocou: %s"
+msgstr "⚠️ ログイン画面は変更されませんでした: %s"
