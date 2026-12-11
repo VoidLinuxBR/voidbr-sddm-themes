@@ -24,17 +24,17 @@ Item {
         // Power Management Buttons
         Repeater {
             model: [{
-                "text": "Suspender",
+                "text": qsTr("Suspender"),
                 "type": "suspend",
                 "textColor": Global.mPrimary,
                 "icon": "\uf04c"
             }, {
-                "text": "Rebootar",
+                "text": qsTr("Reiniciar"),
                 "type": "reboot",
                 "textColor": Global.mPrimary,
                 "icon": "\uf021"
             }, {
-                "text": "Desligar",
+                "text": qsTr("Desligar"),
                 "type": "shutdown",
                 "textColor": Global.mError,
                 "icon": "\uf011"

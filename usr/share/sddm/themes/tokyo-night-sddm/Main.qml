@@ -116,7 +116,7 @@ Pane {
             anchors.horizontalCenter: form.horizontalCenter
             z: 1
             contentItem: Text {
-                text: config.TranslateVirtualKeyboardButton || "Virtual Keyboard"
+                text: config.TranslateVirtualKeyboardButton || qsTr("Teclado virtual")
                 color: parent.visualFocus ? palette.highlight : palette.text
                 font.pointSize: root.font.pointSize * 0.8
             }

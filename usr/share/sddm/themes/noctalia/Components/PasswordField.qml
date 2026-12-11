@@ -96,7 +96,7 @@ Rectangle {
     Connections {
         function onLoginFailed() {
             passwordField.text = "";
-            errorMessage.text = "Authentication failed!";
+            errorMessage.text = qsTr("Falha na autenticação!");
         }
 
         target: sddm

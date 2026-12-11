@@ -84,7 +84,7 @@ Rectangle {
                     font.pointSize: root.generalFontSize
                     renderType: Text.QtRendering
                     function updateTime() {
-                        text = new Date().toLocaleString(Qt.locale("en_US"), "ddd dd MMMM,  hh:mm A")
+                        text = new Date().toLocaleString(Qt.locale(), "ddd dd MMMM,  hh:mm A")
                     }
                 }
                 Timer {
@@ -136,7 +136,7 @@ Rectangle {
                 actionItems: [
                     ActionButton {
                         iconSource: "assets/suspend.svgz"
-                        text: config.translationSuspend ? config.translationSuspend : "Suspend"
+                        text: config.translationSuspend ? config.translationSuspend : textConstants.suspend
                         onClicked: sddm.suspend()
                         enabled: sddm.canSuspend
                         iconSize: root.generalFontSize * 3

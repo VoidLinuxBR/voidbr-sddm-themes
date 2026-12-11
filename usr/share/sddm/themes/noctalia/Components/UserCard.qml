@@ -62,7 +62,7 @@ Rectangle {
 
                 Text {
                     height: 20
-                    text: "Welcome back, " + userDisplayName + "!"
+                    text: qsTr("Bem-vindo de volta, %1!").arg(userDisplayName)
                     font.family: Global.font
                     font.pixelSize: Global.fontXXL
                     // font.bold: true
@@ -74,7 +74,7 @@ Rectangle {
                     property color baseColor: Global.mSurfaceVariant
 
                     height: 20
-                    text: Qt.formatDate(new Date(), "dddd, MMMM d")
+                    text: new Date().toLocaleDateString(Qt.locale(), Locale.LongFormat)
                     font.family: Global.font
                     font.pixelSize: Global.fontXL
                     font.weight: Font.DemiBold

@@ -309,7 +309,7 @@ Column {
 
             contentItem: Text {
                 id: indicatorLabel
-                text: config.TranslateShowPassword || "Show Password"
+                text: config.TranslateShowPassword || qsTr("Mostrar senha")
                 anchors.verticalCenter: indicator.verticalCenter
                 horizontalAlignment: Text.AlignLeft
                 anchors.left: indicator.right

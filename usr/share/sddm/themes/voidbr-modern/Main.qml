@@ -59,7 +59,7 @@ Item {
         target: sddm
         function onLoginFailed() {
             password.text = "";
-            errorText.text = "Senha incorreta. Tente novamente.";
+            errorText.text = qsTr("Senha incorreta. Tente novamente.");
             shake.restart();
             password.forceActiveFocus();
         }
@@ -151,7 +151,7 @@ Item {
             font { family: root.fontFamily; pixelSize: 112 * root.s; weight: Font.DemiBold; letterSpacing: -3 * root.s }
         }
         Text {
-            text: Qt.locale(config.dateLocale || "pt_BR").toString(clock.now, "dddd, d 'de' MMMM")
+            text: clock.now.toLocaleDateString(config.dateLocale ? Qt.locale(config.dateLocale) : Qt.locale(), Locale.LongFormat)
             color: root.muted
             font { family: root.fontFamily; pixelSize: 22 * root.s; weight: Font.Medium }
         }
@@ -237,7 +237,7 @@ Item {
                     textRole: "name"
                     currentIndex: sessionModel.lastIndex
                     focusPolicy: Qt.StrongFocus
-                    Accessible.name: "Sessão"
+                    Accessible.name: qsTr("Sessão")
                     KeyNavigation.tab: userBox
                     KeyNavigation.backtab: password
                     font { family: root.fontFamily; pixelSize: 14 * root.s }
@@ -326,7 +326,7 @@ Item {
                     currentIndex: userModel.lastIndex
                     focusPolicy: Qt.StrongFocus
                     enabled: userModel.count > 1
-                    Accessible.name: "Trocar usuário"
+                    Accessible.name: qsTr("Trocar usuário")
                     KeyNavigation.tab: loginButton
                     KeyNavigation.backtab: sessionBox
                     onActivated: password.forceActiveFocus()
@@ -396,7 +396,7 @@ Item {
                 spacing: 10 * root.s
 
                 Text {
-                    text: "Senha"
+                    text: qsTr("Senha")
                     color: root.muted
                     font { family: root.fontFamily; pixelSize: 13 * root.s }
                 }
@@ -419,9 +419,9 @@ Item {
                         leftPadding: 14 * root.s
                         rightPadding: 14 * root.s
                         font { family: root.fontFamily; pixelSize: 18 * root.s; letterSpacing: password.text.length > 0 ? 3 * root.s : 0 }
-                        placeholderText: "Digite sua senha"
+                        placeholderText: qsTr("Digite sua senha")
                         placeholderTextColor: root.muted
-                        Accessible.name: "Senha"
+                        Accessible.name: qsTr("Senha")
                         onAccepted: root.doLogin()
                         KeyNavigation.tab: sessionBox
                         KeyNavigation.backtab: btnShutdown
@@ -438,9 +438,9 @@ Item {
                         width: 48 * root.s
                         height: 48 * root.s
                         padding: 0
-                        text: "Entrar"
+                        text: qsTr("Entrar")
                         focusPolicy: Qt.StrongFocus
-                        Accessible.name: "Entrar"
+                        Accessible.name: qsTr("Entrar")
                         Keys.onReturnPressed: clicked()
                         Keys.onEnterPressed: clicked()
                         onClicked: root.doLogin()
@@ -492,7 +492,7 @@ Item {
                     }
                     Text {
                         visible: keyboard.capsLock && errorText.text.length === 0
-                        text: "Caps Lock ativado"
+                        text: qsTr("Caps Lock ativado")
                         color: root.error
                         font { family: root.fontFamily; pixelSize: 13 * root.s }
                         anchors.verticalCenter: parent.verticalCenter
@@ -502,7 +502,7 @@ Item {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Tab alterna os campos · Enter entra"
+                text: qsTr("Tab alterna os campos · Enter entra")
                 color: root.muted
                 font { family: root.fontFamily; pixelSize: 12 * root.s }
             }
@@ -519,7 +519,7 @@ Item {
             s: root.s
             KeyNavigation.tab: btnReboot
             KeyNavigation.backtab: loginButton
-            text: "Suspender"
+            text: qsTr("Suspender")
             iconSource: Qt.resolvedUrl("Assets/icons/suspend.svg")
             focusColor: root.accent
             visible: sddm.canSuspend
@@ -530,7 +530,7 @@ Item {
             s: root.s
             KeyNavigation.tab: btnShutdown
             KeyNavigation.backtab: btnSuspend
-            text: "Reiniciar"
+            text: qsTr("Reiniciar")
             iconSource: Qt.resolvedUrl("Assets/icons/reboot.svg")
             focusColor: root.accent
             visible: sddm.canReboot
@@ -541,7 +541,7 @@ Item {
             s: root.s
             KeyNavigation.tab: password
             KeyNavigation.backtab: btnReboot
-            text: "Desligar"
+            text: qsTr("Desligar")
             iconSource: Qt.resolvedUrl("Assets/icons/shutdown.svg")
             focusColor: root.accent
             borderColor: root.error

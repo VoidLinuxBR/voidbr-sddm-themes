@@ -35,7 +35,9 @@ Column {
         font.pointSize: config.HeaderText !=="" ? root.font.pointSize * 3 : 0
         color: root.palette.text
         renderType: Text.QtRendering
-        text: config.HeaderText
+        // Cabeçalho padrão do VoidBR, traduzido (o theme.conf pode trocar)
+        readonly property var textosPadrao: [QT_TR_NOOP("Bem-vindo!")]
+        text: qsTr(config.HeaderText)
     }
 
     Label {
@@ -45,7 +47,7 @@ Column {
         color: root.palette.text
         renderType: Text.QtRendering
         function updateTime() {
-            text = new Date().toLocaleTimeString(Qt.locale(config.Locale), config.HourFormat == "long" ? Locale.LongFormat : config.HourFormat !== "" ? config.HourFormat : Locale.ShortFormat)
+            text = new Date().toLocaleTimeString((config.Locale ? Qt.locale(config.Locale) : Qt.locale()), config.HourFormat == "long" ? Locale.LongFormat : config.HourFormat !== "" ? config.HourFormat : Locale.ShortFormat)
         }
     }
 
@@ -55,7 +57,7 @@ Column {
         color: root.palette.text
         renderType: Text.QtRendering
         function updateTime() {
-            text = new Date().toLocaleDateString(Qt.locale(config.Locale), config.DateFormat == "short" ? Locale.ShortFormat : config.DateFormat !== "" ? config.DateFormat : Locale.LongFormat)
+            text = new Date().toLocaleDateString((config.Locale ? Qt.locale(config.Locale) : Qt.locale()), config.DateFormat == "short" ? Locale.ShortFormat : config.DateFormat !== "" ? config.DateFormat : Locale.LongFormat)
         }
     }
 
