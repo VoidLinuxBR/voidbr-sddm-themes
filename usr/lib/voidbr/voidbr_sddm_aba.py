@@ -2,7 +2,7 @@
 #
 #   voidbr_sddm_aba.py
 #   Created: seg 23 nov 2026 01:40:00 -04
-#   Updated: qui 10 dez 2026 23:58:00 -04
+#   Updated: sáb 12 dez 2026 07:06:39 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -20,6 +20,8 @@
 #     dizia "Nada mudou". pendente() / aplicar() / ocupado para o app usar.
 #   - v1.2 (2026-12-10): Textos traduzidos (gettext, domínio voidbr_sddm_aba): a aba
 #     segue o idioma do sistema, como o resto dos voidbr-*-tweaks.
+#   - v1.3 (2026-12-12): O botão "Escolher imagem…" não abria a janela: o parâmetro
+#     "_" do _escolher_imagem escondia a função de tradução.
 #
 #   Licença BSD (a mesma dos voidbr-*-tweaks).
 ##############################################################################
@@ -264,7 +266,7 @@ class AbaLogin(Gtk.Box):
         else:
             self.l_papel.set_text(_("Escolha a imagem."))
 
-    def _escolher_imagem(self, *_):
+    def _escolher_imagem(self, *_args):
         dlg = Gtk.FileDialog(title=_("Fundo da tela de login"), modal=True)
         filtro = Gtk.FileFilter()
         filtro.set_name(_("Imagens"))
