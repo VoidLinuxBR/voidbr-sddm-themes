@@ -2,7 +2,7 @@
 #
 #   voidbr_sddm_aba.py
 #   Created: seg 23 nov 2026 01:40:00 -04
-#   Updated: sáb 12 dez 2026 07:06:39 -04
+#   Updated: dom 20 dez 2026 05:30:14 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -22,6 +22,10 @@
 #     segue o idioma do sistema, como o resto dos voidbr-*-tweaks.
 #   - v1.3 (2026-12-12): O botão "Escolher imagem…" não abria a janela: o parâmetro
 #     "_" do _escolher_imagem escondia a função de tradução.
+#   - v1.4 (2026-12-20): Depois de aplicar, além da linha de status, um diálogo
+#     como o do "Idioma e região": deu certo (tema, quando aparece, "Depois" /
+#     "Sair agora") ou não deu (o motivo). Sair usa o sair_da_sessao() do
+#     voidbr_regiao_aba (voidbr-utils); sem ele, o diálogo só tem "OK".
 #
 #   Licença BSD (a mesma dos voidbr-*-tweaks).
 ##############################################################################
@@ -54,9 +58,14 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Gio  # noqa: E402
 
-VERSAO = "1.2"
+VERSAO = "1.4"
 _ = gettext.translation("voidbr_sddm_aba", "/usr/share/locale", fallback=True).gettext
 AJUDANTE = "/usr/bin/voidbr-sddm-theme"
+
+try:  # encerrar a sessão do jeito de cada ambiente (voidbr-utils)
+    from voidbr_regiao_aba import sair_da_sessao
+except ImportError:
+    sair_da_sessao = None
 PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".svg")
 
 CSS = """
@@ -370,10 +379,60 @@ class AbaLogin(Gtk.Box):
         if ok:
             self.recarregar()
             self._avisar(_("✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar.") % t[1])
+            fundo = (_("com a imagem de fundo escolhida") if self.w_papel.get_active()
+                     else _("com o fundo do próprio tema"))
+            texto = _("Tema: %(tema)s (%(fundo)s).\n\n"
+                      "A nova tela de login aparece quando você sair da sessão ou "
+                      "reiniciar o computador.\n\n"
+                      "Para ver agora sem sair, use o botão \"👁️ Testar\".") % {
+                          "tema": t[1], "fundo": fundo}
+            dialogo_fim(self.get_root(), _("✅ Tela de login trocada"), texto,
+                        sair=sair_da_sessao is not None)
         else:
             limpo = re.sub(r"\x1b\[[0-9;]*m", "", msg) or _("erro desconhecido")
             self._avisar(_("⚠️ Tela de login não trocou: %s") % limpo)
+            dialogo_fim(self.get_root(), _("⚠️ A tela de login não foi trocada"),
+                        _("Motivo: %s\n\nNada mudou na tela de login. Tente de novo.") % limpo,
+                        sair=False)
         return False
+
+
+def dialogo_fim(raiz, titulo, texto, sair):
+    """Diálogo depois de aplicar. Com sair=True: "Depois" fecha e "Sair agora"
+    encerra a sessão (a nova tela de login aparece em seguida); sem: só "OK"."""
+    botoes = [_("Depois"), _("Sair agora")] if sair else [_("OK")]
+
+    def escolheu(indice):
+        if sair and indice == 1 and not sair_da_sessao():
+            aviso = Gtk.AlertDialog(message=_("⚠️ Não consegui sair da sessão sozinho. "
+                                              "Saia pelo menu do sistema e entre de novo."),
+                                    modal=True) if hasattr(Gtk, "AlertDialog") else None
+            if aviso:
+                aviso.show(raiz)
+
+    if hasattr(Gtk, "AlertDialog"):  # GTK 4.10+
+        dlg = Gtk.AlertDialog(message=titulo, detail=texto, modal=True, buttons=botoes,
+                              cancel_button=0, default_button=len(botoes) - 1)
+
+        def fim(d, res):
+            try:
+                escolheu(d.choose_finish(res))
+            except GLib.Error:
+                pass
+        dlg.choose(raiz, None, fim)
+        return
+    dlg = Gtk.MessageDialog(transient_for=raiz, modal=True,
+                            message_type=Gtk.MessageType.INFO, text=titulo,
+                            secondary_text=texto)
+    for i, rotulo in enumerate(botoes):
+        dlg.add_button(rotulo, i)
+
+    def resposta(d, r):
+        d.destroy()
+        if r >= 0:
+            escolheu(r)
+    dlg.connect("response", resposta)
+    dlg.present()
 
 
 def criar_aba(janela, com_botao=True):
