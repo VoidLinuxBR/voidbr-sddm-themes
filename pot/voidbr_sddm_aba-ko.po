@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr_sddm_aba\n"
-"POT-Creation-Date: 2026-12-20 06:29-0400\n"
-"PO-Revision-Date: 2026-12-20 06:29-0400\n"
+"POT-Creation-Date: 2026-12-20 06:50-0400\n"
+"PO-Revision-Date: 2026-12-20 06:50-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: ko\n"
@@ -14,39 +14,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:156
+#: usr/lib/voidbr/voidbr_sddm_aba.py:172
 msgid "Tema da tela de login"
 msgstr "로그인 화면 테마"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:159
+#: usr/lib/voidbr/voidbr_sddm_aba.py:175
 msgid "A tela onde se digita a senha ao ligar o computador. Vale para todos os usuários e pede a senha de administrador."
 msgstr "컴퓨터를 켤 때 암호를 입력하는 화면입니다. 모든 사용자에게 적용되며 관리자 암호가 필요합니다."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:171
+#: usr/lib/voidbr/voidbr_sddm_aba.py:187
 msgid "Fundo"
 msgstr "배경"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:175
+#: usr/lib/voidbr/voidbr_sddm_aba.py:191
 msgid "Usar uma imagem minha no fundo"
 msgstr "내 이미지를 배경으로 사용"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:185
+#: usr/lib/voidbr/voidbr_sddm_aba.py:194
+msgid "Ligada: a tela de login usa a imagem escolhida. Desligada: usa o fundo do próprio tema."
+msgstr "켜짐: 로그인 화면에 선택한 이미지를 씁니다. 꺼짐: 테마 자체 배경을 씁니다."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:203
 msgid "📂 Escolher imagem…"
 msgstr "📂 이미지 선택…"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:199
+#: usr/lib/voidbr/voidbr_sddm_aba.py:204
+msgid "Escolhe a imagem de fundo da tela de login (AVIF, JPG, PNG, WebP ou SVG)."
+msgstr "로그인 화면의 배경 이미지를 선택합니다 (AVIF, JPG, PNG, WebP 또는 SVG)."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:222
 msgid "👁️ Testar"
 msgstr "👁️ 테스트"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:200
-msgid "Abre o tema numa janela, sem sair da sessão. Feche a janela para voltar."
-msgstr "세션을 벗어나지 않고 창에서 테마를 엽니다. 돌아가려면 창을 닫으세요."
+#: usr/lib/voidbr/voidbr_sddm_aba.py:223
+#, python-format
+msgid "Abre o tema escolhido numa janela, sem trocar nada e sem pedir senha. Fecha sozinho em %d s."
+msgstr "선택한 테마를 창으로 엽니다. 아무것도 바꾸지 않고 비밀번호도 묻지 않습니다. %d초 후 자동으로 닫힙니다."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:207
+#: usr/lib/voidbr/voidbr_sddm_aba.py:231
+msgid "✅ Aplicar"
+msgstr "✅ 적용"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:232
 msgid "🔐 Aplicar na tela de login"
 msgstr "🔐 로그인 화면에 적용"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:226
+#: usr/lib/voidbr/voidbr_sddm_aba.py:252
 msgid ""
 "sem prévia\n"
 "(use Testar)"
@@ -54,108 +67,101 @@ msgstr ""
 "미리 보기 없음\n"
 "(테스트 사용)"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:233
+#: usr/lib/voidbr/voidbr_sddm_aba.py:259
 msgid "✔ em uso"
 msgstr "✔ 사용 중"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:240
+#: usr/lib/voidbr/voidbr_sddm_aba.py:266
 msgid "⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes)."
 msgstr "⚠️ voidbr-sddm-theme를 찾을 수 없습니다 (voidbr-sddm-themes 패키지)."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:267
+#: usr/lib/voidbr/voidbr_sddm_aba.py:312
 msgid "padrão do SDDM"
 msgstr "SDDM 기본값"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:269
+#: usr/lib/voidbr/voidbr_sddm_aba.py:319
 #, python-format
-msgid "✔ Tema atual: %s."
-msgstr "✔ 현재 테마: %s."
+msgid "Em uso: %s (é o escolhido)"
+msgstr "사용 중: %s (선택한 테마)"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:271
+#: usr/lib/voidbr/voidbr_sddm_aba.py:321
 #, python-format
-msgid "✔ Tema atual: %s. Escolha outro e use o ✅ Aplicar lá embaixo."
-msgstr "✔ 현재 테마: %s. 다른 테마를 고른 뒤 아래의 ✅ 적용을 누르세요."
+msgid "Em uso: %(uso)s  ·  Escolhido: %(esc)s"
+msgstr "사용 중: %(uso)s  ·  선택: %(esc)s"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:283
-#, python-format
-msgid "Escolhido: %s (é o que está em uso)."
-msgstr "선택: %s (현재 사용 중인 테마입니다)."
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:285
-#, python-format
-msgid "Escolhido: %s. Testar mostra antes; Aplicar troca."
-msgstr "선택: %s. 테스트로 미리 보고, 적용으로 바꿉니다."
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:287
-#, python-format
-msgid "Escolhido: %s. Testar mostra antes; o ✅ Aplicar lá embaixo troca."
-msgstr "선택: %s. 테스트로 미리 보고, 아래의 ✅ 적용으로 바꿉니다."
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:296
+#: usr/lib/voidbr/voidbr_sddm_aba.py:329
 msgid "Fica o fundo próprio do tema."
 msgstr "테마 자체 배경을 그대로 씁니다."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:300
+#: usr/lib/voidbr/voidbr_sddm_aba.py:333
 msgid "Escolha a imagem."
 msgstr "이미지를 고르세요."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:303
+#: usr/lib/voidbr/voidbr_sddm_aba.py:338
 msgid "Fundo da tela de login"
 msgstr "로그인 화면 배경"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:305
+#: usr/lib/voidbr/voidbr_sddm_aba.py:340
 msgid "Imagens"
 msgstr "이미지"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:351 usr/lib/voidbr/voidbr_sddm_aba.py:402
+#: usr/lib/voidbr/voidbr_sddm_aba.py:385
+msgid "Troca a tela de login pelo tema escolhido. Pede a senha de administrador. Aparece ao sair da sessão ou reiniciar."
+msgstr "로그인 화면을 선택한 테마로 바꿉니다. 관리자 비밀번호를 묻습니다. 로그아웃하거나 다시 시작하면 나타납니다."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:389
+msgid "Nada para aplicar: o tema e o fundo escolhidos já estão em uso."
+msgstr "적용할 것이 없습니다: 선택한 테마와 배경을 이미 사용 중입니다."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:426 usr/lib/voidbr/voidbr_sddm_aba.py:533
 msgid "ℹ️ Escolha um tema primeiro."
 msgstr "ℹ️ 먼저 테마를 고르세요."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:355
+#: usr/lib/voidbr/voidbr_sddm_aba.py:430
 msgid "⚠️ sddm-greeter não encontrado."
 msgstr "⚠️ sddm-greeter를 찾을 수 없습니다."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:360
+#: usr/lib/voidbr/voidbr_sddm_aba.py:436
 #, python-format
 msgid "👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes com %(atalho)s."
 msgstr "👁️ %(tema)s 테스트 중: %(seg)d초 후 자동으로 닫힙니다. 먼저 닫으려면 %(atalho)s."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:363
+#: usr/lib/voidbr/voidbr_sddm_aba.py:439
 #, python-format
 msgid "👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes pelo atalho de fechar janela."
 msgstr "👁️ %(tema)s 테스트 중: %(seg)d초 후 자동으로 닫힙니다. 먼저 닫으려면 창 닫기 단축키를 사용하세요."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:387
+#: usr/lib/voidbr/voidbr_sddm_aba.py:516
 #, python-format
 msgid "👁️ Teste de %s fechado."
 msgstr "👁️ %s 테스트를 닫았습니다."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:407
+#: usr/lib/voidbr/voidbr_sddm_aba.py:538
 msgid "ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção)."
 msgstr "ℹ️ 로그인 화면: 배경 이미지를 고르거나 옵션을 끄세요."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:414
+#: usr/lib/voidbr/voidbr_sddm_aba.py:545
 msgid "🔐 Tela de login: esperando a senha de administrador…"
 msgstr "🔐 로그인 화면: 관리자 암호를 기다리는 중…"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:421
+#: usr/lib/voidbr/voidbr_sddm_aba.py:552
 msgid "senha não confirmada"
 msgstr "암호가 확인되지 않았습니다"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:432
+#: usr/lib/voidbr/voidbr_sddm_aba.py:563
 #, python-format
 msgid "✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar."
 msgstr "✅ 로그인 화면: %s. 다음 로그인이나 다시 시작할 때 나타납니다."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:433
+#: usr/lib/voidbr/voidbr_sddm_aba.py:564
 msgid "com a imagem de fundo escolhida"
 msgstr "선택한 배경 이미지"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:434
+#: usr/lib/voidbr/voidbr_sddm_aba.py:565
 msgid "com o fundo do próprio tema"
 msgstr "테마 자체 배경"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:435
+#: usr/lib/voidbr/voidbr_sddm_aba.py:566
 #, python-format
 msgid ""
 "Tema: %(tema)s (%(fundo)s).\n"
@@ -170,24 +176,24 @@ msgstr ""
 "\n"
 "로그아웃하지 않고 지금 보려면 \"👁️ 테스트\" 버튼을 사용하세요."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:440
+#: usr/lib/voidbr/voidbr_sddm_aba.py:571
 msgid "✅ Tela de login trocada"
 msgstr "✅ 로그인 화면을 바꿨습니다"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:443
+#: usr/lib/voidbr/voidbr_sddm_aba.py:574
 msgid "erro desconhecido"
 msgstr "알 수 없는 오류"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:444
+#: usr/lib/voidbr/voidbr_sddm_aba.py:575
 #, python-format
 msgid "⚠️ Tela de login não trocou: %s"
 msgstr "⚠️ 로그인 화면이 바뀌지 않았습니다: %s"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:445
+#: usr/lib/voidbr/voidbr_sddm_aba.py:576
 msgid "⚠️ A tela de login não foi trocada"
 msgstr "⚠️ 로그인 화면이 바뀌지 않았습니다"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:446
+#: usr/lib/voidbr/voidbr_sddm_aba.py:577
 #, python-format
 msgid ""
 "Motivo: %s\n"
@@ -198,18 +204,18 @@ msgstr ""
 "\n"
 "로그인 화면은 바뀌지 않았습니다. 다시 시도하세요."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "Depois"
 msgstr "나중에"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "Sair agora"
 msgstr "지금 로그아웃"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "OK"
 msgstr "확인"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:458
+#: usr/lib/voidbr/voidbr_sddm_aba.py:589
 msgid "⚠️ Não consegui sair da sessão sozinho. Saia pelo menu do sistema e entre de novo."
 msgstr "⚠️ 자동으로 로그아웃하지 못했습니다. 시스템 메뉴에서 로그아웃한 뒤 다시 로그인하세요."

@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr_sddm_aba\n"
-"POT-Creation-Date: 2026-12-20 06:29-0400\n"
-"PO-Revision-Date: 2026-12-20 06:29-0400\n"
+"POT-Creation-Date: 2026-12-20 06:50-0400\n"
+"PO-Revision-Date: 2026-12-20 06:50-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: en <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: en\n"
@@ -14,39 +14,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:156
+#: usr/lib/voidbr/voidbr_sddm_aba.py:172
 msgid "Tema da tela de login"
 msgstr "Login screen theme"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:159
+#: usr/lib/voidbr/voidbr_sddm_aba.py:175
 msgid "A tela onde se digita a senha ao ligar o computador. Vale para todos os usuários e pede a senha de administrador."
 msgstr "The screen where you type your password when the computer starts. It applies to all users and asks for the administrator password."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:171
+#: usr/lib/voidbr/voidbr_sddm_aba.py:187
 msgid "Fundo"
 msgstr "Background"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:175
+#: usr/lib/voidbr/voidbr_sddm_aba.py:191
 msgid "Usar uma imagem minha no fundo"
 msgstr "Use my own image as the background"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:185
+#: usr/lib/voidbr/voidbr_sddm_aba.py:194
+msgid "Ligada: a tela de login usa a imagem escolhida. Desligada: usa o fundo do próprio tema."
+msgstr "On: the login screen uses the chosen image. Off: it uses the theme's own background."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:203
 msgid "📂 Escolher imagem…"
 msgstr "📂 Choose image…"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:199
+#: usr/lib/voidbr/voidbr_sddm_aba.py:204
+msgid "Escolhe a imagem de fundo da tela de login (AVIF, JPG, PNG, WebP ou SVG)."
+msgstr "Chooses the login screen background image (AVIF, JPG, PNG, WebP or SVG)."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:222
 msgid "👁️ Testar"
 msgstr "👁️ Test"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:200
-msgid "Abre o tema numa janela, sem sair da sessão. Feche a janela para voltar."
-msgstr "Opens the theme in a window without leaving the session. Close the window to go back."
+#: usr/lib/voidbr/voidbr_sddm_aba.py:223
+#, python-format
+msgid "Abre o tema escolhido numa janela, sem trocar nada e sem pedir senha. Fecha sozinho em %d s."
+msgstr "Opens the chosen theme in a window, without changing anything and without asking for a password. Closes by itself in %d s."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:207
+#: usr/lib/voidbr/voidbr_sddm_aba.py:231
+msgid "✅ Aplicar"
+msgstr "✅ Apply"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:232
 msgid "🔐 Aplicar na tela de login"
 msgstr "🔐 Apply to the login screen"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:226
+#: usr/lib/voidbr/voidbr_sddm_aba.py:252
 msgid ""
 "sem prévia\n"
 "(use Testar)"
@@ -54,108 +67,101 @@ msgstr ""
 "no preview\n"
 "(use Test)"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:233
+#: usr/lib/voidbr/voidbr_sddm_aba.py:259
 msgid "✔ em uso"
 msgstr "✔ in use"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:240
+#: usr/lib/voidbr/voidbr_sddm_aba.py:266
 msgid "⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes)."
 msgstr "⚠️ voidbr-sddm-theme not found (voidbr-sddm-themes package)."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:267
+#: usr/lib/voidbr/voidbr_sddm_aba.py:312
 msgid "padrão do SDDM"
 msgstr "SDDM default"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:269
+#: usr/lib/voidbr/voidbr_sddm_aba.py:319
 #, python-format
-msgid "✔ Tema atual: %s."
-msgstr "✔ Current theme: %s."
+msgid "Em uso: %s (é o escolhido)"
+msgstr "In use: %s (the chosen one)"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:271
+#: usr/lib/voidbr/voidbr_sddm_aba.py:321
 #, python-format
-msgid "✔ Tema atual: %s. Escolha outro e use o ✅ Aplicar lá embaixo."
-msgstr "✔ Current theme: %s. Choose another one and use ✅ Apply at the bottom."
+msgid "Em uso: %(uso)s  ·  Escolhido: %(esc)s"
+msgstr "In use: %(uso)s  ·  Chosen: %(esc)s"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:283
-#, python-format
-msgid "Escolhido: %s (é o que está em uso)."
-msgstr "Selected: %s (this is the one in use)."
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:285
-#, python-format
-msgid "Escolhido: %s. Testar mostra antes; Aplicar troca."
-msgstr "Selected: %s. Test shows it first; Apply switches."
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:287
-#, python-format
-msgid "Escolhido: %s. Testar mostra antes; o ✅ Aplicar lá embaixo troca."
-msgstr "Selected: %s. Test shows it first; ✅ Apply at the bottom switches."
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:296
+#: usr/lib/voidbr/voidbr_sddm_aba.py:329
 msgid "Fica o fundo próprio do tema."
 msgstr "The theme's own background is kept."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:300
+#: usr/lib/voidbr/voidbr_sddm_aba.py:333
 msgid "Escolha a imagem."
 msgstr "Choose the image."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:303
+#: usr/lib/voidbr/voidbr_sddm_aba.py:338
 msgid "Fundo da tela de login"
 msgstr "Login screen background"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:305
+#: usr/lib/voidbr/voidbr_sddm_aba.py:340
 msgid "Imagens"
 msgstr "Images"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:351 usr/lib/voidbr/voidbr_sddm_aba.py:402
+#: usr/lib/voidbr/voidbr_sddm_aba.py:385
+msgid "Troca a tela de login pelo tema escolhido. Pede a senha de administrador. Aparece ao sair da sessão ou reiniciar."
+msgstr "Changes the login screen to the chosen theme. Asks for the administrator password. Appears when you log out or restart."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:389
+msgid "Nada para aplicar: o tema e o fundo escolhidos já estão em uso."
+msgstr "Nothing to apply: the chosen theme and background are already in use."
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:426 usr/lib/voidbr/voidbr_sddm_aba.py:533
 msgid "ℹ️ Escolha um tema primeiro."
 msgstr "ℹ️ Choose a theme first."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:355
+#: usr/lib/voidbr/voidbr_sddm_aba.py:430
 msgid "⚠️ sddm-greeter não encontrado."
 msgstr "⚠️ sddm-greeter not found."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:360
+#: usr/lib/voidbr/voidbr_sddm_aba.py:436
 #, python-format
 msgid "👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes com %(atalho)s."
 msgstr "👁️ Testing %(tema)s: closes by itself in %(seg)d s, or close it sooner with %(atalho)s."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:363
+#: usr/lib/voidbr/voidbr_sddm_aba.py:439
 #, python-format
 msgid "👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes pelo atalho de fechar janela."
 msgstr "👁️ Testing %(tema)s: closes by itself in %(seg)d s, or close it sooner with the close-window shortcut."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:387
+#: usr/lib/voidbr/voidbr_sddm_aba.py:516
 #, python-format
 msgid "👁️ Teste de %s fechado."
 msgstr "👁️ Test of %s closed."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:407
+#: usr/lib/voidbr/voidbr_sddm_aba.py:538
 msgid "ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção)."
 msgstr "ℹ️ Login screen: choose the background image (or turn the option off)."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:414
+#: usr/lib/voidbr/voidbr_sddm_aba.py:545
 msgid "🔐 Tela de login: esperando a senha de administrador…"
 msgstr "🔐 Login screen: waiting for the administrator password…"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:421
+#: usr/lib/voidbr/voidbr_sddm_aba.py:552
 msgid "senha não confirmada"
 msgstr "password not confirmed"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:432
+#: usr/lib/voidbr/voidbr_sddm_aba.py:563
 #, python-format
 msgid "✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar."
 msgstr "✅ Login screen: %s. It shows at the next login or after a restart."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:433
+#: usr/lib/voidbr/voidbr_sddm_aba.py:564
 msgid "com a imagem de fundo escolhida"
 msgstr "with the chosen background image"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:434
+#: usr/lib/voidbr/voidbr_sddm_aba.py:565
 msgid "com o fundo do próprio tema"
 msgstr "with the theme's own background"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:435
+#: usr/lib/voidbr/voidbr_sddm_aba.py:566
 #, python-format
 msgid ""
 "Tema: %(tema)s (%(fundo)s).\n"
@@ -170,24 +176,24 @@ msgstr ""
 "\n"
 "To see it now without logging out, use the \"👁️ Test\" button."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:440
+#: usr/lib/voidbr/voidbr_sddm_aba.py:571
 msgid "✅ Tela de login trocada"
 msgstr "✅ Login screen changed"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:443
+#: usr/lib/voidbr/voidbr_sddm_aba.py:574
 msgid "erro desconhecido"
 msgstr "unknown error"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:444
+#: usr/lib/voidbr/voidbr_sddm_aba.py:575
 #, python-format
 msgid "⚠️ Tela de login não trocou: %s"
 msgstr "⚠️ The login screen did not change: %s"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:445
+#: usr/lib/voidbr/voidbr_sddm_aba.py:576
 msgid "⚠️ A tela de login não foi trocada"
 msgstr "⚠️ The login screen was not changed"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:446
+#: usr/lib/voidbr/voidbr_sddm_aba.py:577
 #, python-format
 msgid ""
 "Motivo: %s\n"
@@ -198,18 +204,18 @@ msgstr ""
 "\n"
 "Nothing changed on the login screen. Try again."
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "Depois"
 msgstr "Later"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "Sair agora"
 msgstr "Log out now"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "OK"
 msgstr "OK"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:458
+#: usr/lib/voidbr/voidbr_sddm_aba.py:589
 msgid "⚠️ Não consegui sair da sessão sozinho. Saia pelo menu do sistema e entre de novo."
 msgstr "⚠️ Could not log out on my own. Log out from the system menu and log in again."

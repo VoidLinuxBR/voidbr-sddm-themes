@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr_sddm_aba\n"
-"POT-Creation-Date: 2026-12-20 06:29-0400\n"
-"PO-Revision-Date: 2026-12-20 06:29-0400\n"
+"POT-Creation-Date: 2026-12-20 06:50-0400\n"
+"PO-Revision-Date: 2026-12-20 06:50-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: ja <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: ja\n"
@@ -14,39 +14,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:156
+#: usr/lib/voidbr/voidbr_sddm_aba.py:172
 msgid "Tema da tela de login"
 msgstr "ログイン画面のテーマ"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:159
+#: usr/lib/voidbr/voidbr_sddm_aba.py:175
 msgid "A tela onde se digita a senha ao ligar o computador. Vale para todos os usuários e pede a senha de administrador."
 msgstr "コンピューターの起動時にパスワードを入力する画面です。すべてのユーザーに適用され、管理者のパスワードが必要です。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:171
+#: usr/lib/voidbr/voidbr_sddm_aba.py:187
 msgid "Fundo"
 msgstr "背景"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:175
+#: usr/lib/voidbr/voidbr_sddm_aba.py:191
 msgid "Usar uma imagem minha no fundo"
 msgstr "自分の画像を背景にする"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:185
+#: usr/lib/voidbr/voidbr_sddm_aba.py:194
+msgid "Ligada: a tela de login usa a imagem escolhida. Desligada: usa o fundo do próprio tema."
+msgstr "オン: ログイン画面に選んだ画像を使います。オフ: テーマ本来の背景を使います。"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:203
 msgid "📂 Escolher imagem…"
 msgstr "📂 画像を選択…"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:199
+#: usr/lib/voidbr/voidbr_sddm_aba.py:204
+msgid "Escolhe a imagem de fundo da tela de login (AVIF, JPG, PNG, WebP ou SVG)."
+msgstr "ログイン画面の背景画像を選びます (AVIF、JPG、PNG、WebP、SVG)。"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:222
 msgid "👁️ Testar"
 msgstr "👁️ テスト"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:200
-msgid "Abre o tema numa janela, sem sair da sessão. Feche a janela para voltar."
-msgstr "セッションを終了せずにテーマをウィンドウで開きます。戻るにはウィンドウを閉じてください。"
+#: usr/lib/voidbr/voidbr_sddm_aba.py:223
+#, python-format
+msgid "Abre o tema escolhido numa janela, sem trocar nada e sem pedir senha. Fecha sozinho em %d s."
+msgstr "選んだテーマをウィンドウで開きます。何も変更せず、パスワードも求めません。%d 秒後に自動で閉じます。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:207
+#: usr/lib/voidbr/voidbr_sddm_aba.py:231
+msgid "✅ Aplicar"
+msgstr "✅ 適用"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:232
 msgid "🔐 Aplicar na tela de login"
 msgstr "🔐 ログイン画面に適用"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:226
+#: usr/lib/voidbr/voidbr_sddm_aba.py:252
 msgid ""
 "sem prévia\n"
 "(use Testar)"
@@ -54,108 +67,101 @@ msgstr ""
 "プレビューなし\n"
 "（テストを使用）"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:233
+#: usr/lib/voidbr/voidbr_sddm_aba.py:259
 msgid "✔ em uso"
 msgstr "✔ 使用中"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:240
+#: usr/lib/voidbr/voidbr_sddm_aba.py:266
 msgid "⚠️ voidbr-sddm-theme não encontrado (pacote voidbr-sddm-themes)."
 msgstr "⚠️ voidbr-sddm-theme が見つかりません（voidbr-sddm-themes パッケージ）。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:267
+#: usr/lib/voidbr/voidbr_sddm_aba.py:312
 msgid "padrão do SDDM"
 msgstr "SDDM の既定"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:269
+#: usr/lib/voidbr/voidbr_sddm_aba.py:319
 #, python-format
-msgid "✔ Tema atual: %s."
-msgstr "✔ 現在のテーマ: %s。"
+msgid "Em uso: %s (é o escolhido)"
+msgstr "使用中: %s (選択中のテーマ)"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:271
+#: usr/lib/voidbr/voidbr_sddm_aba.py:321
 #, python-format
-msgid "✔ Tema atual: %s. Escolha outro e use o ✅ Aplicar lá embaixo."
-msgstr "✔ 現在のテーマ: %s。別のテーマを選び、下の ✅ 適用 を使ってください。"
+msgid "Em uso: %(uso)s  ·  Escolhido: %(esc)s"
+msgstr "使用中: %(uso)s  ·  選択: %(esc)s"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:283
-#, python-format
-msgid "Escolhido: %s (é o que está em uso)."
-msgstr "選択: %s（使用中のテーマです）。"
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:285
-#, python-format
-msgid "Escolhido: %s. Testar mostra antes; Aplicar troca."
-msgstr "選択: %s。テストで事前に確認、適用で切り替えます。"
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:287
-#, python-format
-msgid "Escolhido: %s. Testar mostra antes; o ✅ Aplicar lá embaixo troca."
-msgstr "選択: %s。テストで事前に確認、下の ✅ 適用 で切り替えます。"
-
-#: usr/lib/voidbr/voidbr_sddm_aba.py:296
+#: usr/lib/voidbr/voidbr_sddm_aba.py:329
 msgid "Fica o fundo próprio do tema."
 msgstr "テーマ本来の背景のままにします。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:300
+#: usr/lib/voidbr/voidbr_sddm_aba.py:333
 msgid "Escolha a imagem."
 msgstr "画像を選んでください。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:303
+#: usr/lib/voidbr/voidbr_sddm_aba.py:338
 msgid "Fundo da tela de login"
 msgstr "ログイン画面の背景"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:305
+#: usr/lib/voidbr/voidbr_sddm_aba.py:340
 msgid "Imagens"
 msgstr "画像"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:351 usr/lib/voidbr/voidbr_sddm_aba.py:402
+#: usr/lib/voidbr/voidbr_sddm_aba.py:385
+msgid "Troca a tela de login pelo tema escolhido. Pede a senha de administrador. Aparece ao sair da sessão ou reiniciar."
+msgstr "ログイン画面を選んだテーマに変更します。管理者パスワードを求めます。ログアウトまたは再起動すると表示されます。"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:389
+msgid "Nada para aplicar: o tema e o fundo escolhidos já estão em uso."
+msgstr "適用するものはありません: 選んだテーマと背景はすでに使用中です。"
+
+#: usr/lib/voidbr/voidbr_sddm_aba.py:426 usr/lib/voidbr/voidbr_sddm_aba.py:533
 msgid "ℹ️ Escolha um tema primeiro."
 msgstr "ℹ️ 先にテーマを選んでください。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:355
+#: usr/lib/voidbr/voidbr_sddm_aba.py:430
 msgid "⚠️ sddm-greeter não encontrado."
 msgstr "⚠️ sddm-greeter が見つかりません。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:360
+#: usr/lib/voidbr/voidbr_sddm_aba.py:436
 #, python-format
 msgid "👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes com %(atalho)s."
 msgstr "👁️ %(tema)s をテスト中: %(seg)d 秒後に自動で閉じます。先に閉じるには %(atalho)s。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:363
+#: usr/lib/voidbr/voidbr_sddm_aba.py:439
 #, python-format
 msgid "👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes pelo atalho de fechar janela."
 msgstr "👁️ %(tema)s をテスト中: %(seg)d 秒後に自動で閉じます。先に閉じるにはウィンドウを閉じるショートカットを使ってください。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:387
+#: usr/lib/voidbr/voidbr_sddm_aba.py:516
 #, python-format
 msgid "👁️ Teste de %s fechado."
 msgstr "👁️ %s のテストを閉じました。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:407
+#: usr/lib/voidbr/voidbr_sddm_aba.py:538
 msgid "ℹ️ Tela de login: escolha a imagem do fundo (ou desligue a opção)."
 msgstr "ℹ️ ログイン画面: 背景の画像を選ぶか、オプションをオフにしてください。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:414
+#: usr/lib/voidbr/voidbr_sddm_aba.py:545
 msgid "🔐 Tela de login: esperando a senha de administrador…"
 msgstr "🔐 ログイン画面: 管理者のパスワードを待っています…"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:421
+#: usr/lib/voidbr/voidbr_sddm_aba.py:552
 msgid "senha não confirmada"
 msgstr "パスワードが確認されませんでした"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:432
+#: usr/lib/voidbr/voidbr_sddm_aba.py:563
 #, python-format
 msgid "✅ Tela de login: %s. Aparece no próximo login ou ao reiniciar."
 msgstr "✅ ログイン画面: %s。次回のログインか再起動後に表示されます。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:433
+#: usr/lib/voidbr/voidbr_sddm_aba.py:564
 msgid "com a imagem de fundo escolhida"
 msgstr "選んだ背景画像"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:434
+#: usr/lib/voidbr/voidbr_sddm_aba.py:565
 msgid "com o fundo do próprio tema"
 msgstr "テーマ本来の背景"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:435
+#: usr/lib/voidbr/voidbr_sddm_aba.py:566
 #, python-format
 msgid ""
 "Tema: %(tema)s (%(fundo)s).\n"
@@ -170,24 +176,24 @@ msgstr ""
 "\n"
 "ログアウトせずに今すぐ確認するには「👁️ テスト」ボタンを使ってください。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:440
+#: usr/lib/voidbr/voidbr_sddm_aba.py:571
 msgid "✅ Tela de login trocada"
 msgstr "✅ ログイン画面を変更しました"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:443
+#: usr/lib/voidbr/voidbr_sddm_aba.py:574
 msgid "erro desconhecido"
 msgstr "不明なエラー"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:444
+#: usr/lib/voidbr/voidbr_sddm_aba.py:575
 #, python-format
 msgid "⚠️ Tela de login não trocou: %s"
 msgstr "⚠️ ログイン画面は変更されませんでした: %s"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:445
+#: usr/lib/voidbr/voidbr_sddm_aba.py:576
 msgid "⚠️ A tela de login não foi trocada"
 msgstr "⚠️ ログイン画面は変更されませんでした"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:446
+#: usr/lib/voidbr/voidbr_sddm_aba.py:577
 #, python-format
 msgid ""
 "Motivo: %s\n"
@@ -198,18 +204,18 @@ msgstr ""
 "\n"
 "ログイン画面は何も変わっていません。もう一度お試しください。"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "Depois"
 msgstr "後で"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "Sair agora"
 msgstr "今すぐログアウト"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:454
+#: usr/lib/voidbr/voidbr_sddm_aba.py:585
 msgid "OK"
 msgstr "OK"
 
-#: usr/lib/voidbr/voidbr_sddm_aba.py:458
+#: usr/lib/voidbr/voidbr_sddm_aba.py:589
 msgid "⚠️ Não consegui sair da sessão sozinho. Saia pelo menu do sistema e entre de novo."
 msgstr "⚠️ 自動でログアウトできませんでした。システムメニューからログアウトして、もう一度ログインしてください。"
