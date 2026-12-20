@@ -2,7 +2,7 @@
 #
 #   voidbr_sddm_aba.py
 #   Created: seg 23 nov 2026 01:40:00 -04
-#   Updated: dom 20 dez 2026 05:30:14 -04
+#   Updated: dom 20 dez 2026 06:30:02 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -26,6 +26,10 @@
 #     como o do "Idioma e região": deu certo (tema, quando aparece, "Depois" /
 #     "Sair agora") ou não deu (o motivo). Sair usa o sair_da_sessao() do
 #     voidbr_regiao_aba (voidbr-utils); sem ele, o diálogo só tem "OK".
+#   - v1.5 (2026-12-20): O "👁️ Testar" ocupa a tela inteira e não tem botão de
+#     fechar: agora fecha sozinho em 20 s, e o rodapé mostra antes o atalho de
+#     fechar janela do ambiente (Super + C no Hyprland, Alt + F4 no XFCE...).
+#     Testar de novo fecha o teste anterior.
 #
 #   Licença BSD (a mesma dos voidbr-*-tweaks).
 ##############################################################################
@@ -58,7 +62,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Gio  # noqa: E402
 
-VERSAO = "1.4"
+VERSAO = "1.5"
 _ = gettext.translation("voidbr_sddm_aba", "/usr/share/locale", fallback=True).gettext
 AJUDANTE = "/usr/bin/voidbr-sddm-theme"
 
@@ -67,6 +71,26 @@ try:  # encerrar a sessão do jeito de cada ambiente (voidbr-utils)
 except ImportError:
     sair_da_sessao = None
 PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".svg")
+TESTE_SEGUNDOS = 20  # o "👁️ Testar" fecha sozinho depois disto
+
+# atalho de fechar janela de cada ambiente (procurado no XDG_CURRENT_DESKTOP,
+# XDG_SESSION_DESKTOP e DESKTOP_SESSION); os de cada voidbr-*-config
+ATALHO_FECHAR = [
+    ("hyprland", "Super + C"), ("sway", "Super + Shift + Q"), ("mango", "Super + Q"),
+    ("labwc", "Super + Q"), ("river", "Super + Q"), ("cosmic", "Super + Q"),
+    ("xfce", "Alt + F4"), ("gnome", "Alt + F4"), ("kde", "Alt + F4"),
+    ("plasma", "Alt + F4"), ("enlightenment", "Alt + F4"),
+]
+
+
+def atalho_fechar():
+    """Atalho de fechar janela da sessão atual, ou None se não souber."""
+    sessao = ":".join(os.environ.get(v, "") for v in
+                      ("XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP", "DESKTOP_SESSION")).lower()
+    for nome, atalho in ATALHO_FECHAR:
+        if nome in sessao:
+            return atalho
+    return None
 
 CSS = """
 .cartao-tema { background: #2a2b3a; border-radius: 12px; padding: 8px; border: 2px solid transparent; }
@@ -330,13 +354,40 @@ class AbaLogin(Gtk.Box):
         if not prog:
             self.status(_("⚠️ sddm-greeter não encontrado."))
             return
+        self._fechar_teste()  # um teste por vez
+        atalho = atalho_fechar()
+        if atalho:
+            aviso = _("👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes "
+                      "com %(atalho)s.") % {"tema": t[1], "seg": TESTE_SEGUNDOS, "atalho": atalho}
+        else:
+            aviso = _("👁️ Testando %(tema)s: fecha sozinho em %(seg)d s, ou feche antes "
+                      "pelo atalho de fechar janela.") % {"tema": t[1], "seg": TESTE_SEGUNDOS}
+        self._avisar(aviso)
         try:
-            subprocess.Popen([prog, "--test-mode", "--theme", f"/usr/share/sddm/themes/{t[0]}"],
-                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL, start_new_session=True)
-            self.status(_("👁️ Testando %s: feche a janela do teste para voltar.") % t[1])
+            proc = subprocess.Popen([prog, "--test-mode", "--theme",
+                                     f"/usr/share/sddm/themes/{t[0]}"],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL, start_new_session=True)
         except OSError as e:
-            self.status(f"⚠️ {e}")
+            self._avisar(f"⚠️ {e}")
+            return
+        self.teste = proc
+        GLib.timeout_add_seconds(TESTE_SEGUNDOS, self._fim_teste, proc, t[1])
+
+    def _fechar_teste(self):
+        proc = getattr(self, "teste", None)
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+        self.teste = None
+
+    def _fim_teste(self, proc, nome):
+        """Fim dos 20 s: fecha o teste se ainda estiver aberto."""
+        if proc.poll() is None:
+            proc.terminate()
+            self._avisar(_("👁️ Teste de %s fechado.") % nome)
+        if getattr(self, "teste", None) is proc:
+            self.teste = None
+        return False
 
     def _avisar(self, texto):
         """Status na aba e, sem botão próprio, também na linha do app."""
